@@ -1,0 +1,47 @@
+<!-- Write AngularJS service which makes the square of the number when it is called.  -->
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 200px;
+        }
+        p {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+ </head>
+ <body>
+    <div ng-app="squareApp">
+        <div ng-controller="SquareController as squareCtrl">
+            <input type="number" ng-model="squareCtrl.number" placeholder="Enter a number">
+            <p>Square: {{ squareCtrl.getSquare() }}</p>
+        </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script>
+        angular.module('squareApp', [])
+            .service('SquareService', function() {
+                this.getSquare = function(num) {
+                    return num * num;
+                };
+            })
+            .controller('SquareController', ['SquareService', function(SquareService) {
+                this.number = null;
+                this.getSquare = function() {
+                    return SquareService.getSquare(this.number);
+                };
+            }]);
+    </script>
+ </body>
+ </html>

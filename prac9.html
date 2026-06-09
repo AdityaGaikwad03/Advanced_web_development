@@ -1,0 +1,73 @@
+<!-- Create an application for Customer / Students records using AngularJS. Aim: To create a web application for managing Student records (Add, View, and Delete) using the AngularJS framework.  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 200px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+        li button {
+            margin-left: 20px;
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div ng-app="studentApp">
+        <div ng-controller="StudentController as studentCtrl">
+            <h1>Student Records</h1>
+            <input type="text" ng-model="studentCtrl.newStudent.name" placeholder="Enter student name">
+            <input type="number" ng-model="studentCtrl.newStudent.age" placeholder="Enter student age">
+            <button ng-click="studentCtrl.addStudent()">Add Student</button>
+            <ul>
+                <li ng-repeat="student in studentCtrl.students">
+                    {{ student.name }} ({{ student.age }} years old)
+                    <button ng-click="studentCtrl.deleteStudent($index)">Delete</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script>
+        angular.module('studentApp', [])
+            .controller('StudentController', function() {
+                this.students = [];
+                this.newStudent = {};
+                this.addStudent = function() {
+                    if (this.newStudent.name && this.newStudent.age) {
+                        this.students.push({ name: this.newStudent.name, age: this.newStudent.age });
+                        this.newStudent = {};
+                    }
+                };
+                this.deleteStudent = function(index) {
+                    this.students.splice(index, 1);
+                };
+            }); 
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!-- Create an add form to insert data into MongoDB. Aim: To create an "Add Form" using a web interface to capture user data and successfully insert it into a MongoDB database using Node.js and Express.  -->
+
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Student Form</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f6f7fb;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 400px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+      h1 {
+        margin-top: 0;
+      }
+      label {
+        display: block;
+        margin-bottom: 10px;
+      }
+      input[type="text"],
+      input[type="email"] {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+      }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+  </head>
+  <body>
+    <h1>Add Student</h1>
+    <form action="/add-student" method="post">
+      <label>Name: <input type="text" name="name" required></label><br>
+      <label>Email: <input type="email" name="email" required></label><br>
+      <label>Course: <input type="text" name="course" required></label><br>
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+  </html>
+

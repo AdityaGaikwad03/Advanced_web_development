@@ -1,0 +1,12 @@
+{
+  "name": "mca-practicals",
+  "version": "1.0.0",
+  "main": "prac10.js",
+  "scripts": {
+    "start": "node prac10.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.0.0"
+  }
+}

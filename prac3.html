@@ -1,0 +1,52 @@
+<!-- Write AngularJS filter to check whether the entered number in the textbox is prime or not -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 200px;
+        }
+        p {
+            margin-top: 20px;
+            font-size: 18px;
+        }   
+    </style>
+</head>
+<body>
+    <div ng-app="primeApp">
+        <div ng-controller="PrimeController as primeCtrl">
+            <input type="number" ng-model="primeCtrl.number" placeholder="Enter a number">
+            <p>{{ primeCtrl.number | isPrime }}</p>
+        </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script>
+        angular.module('primeApp', [])
+            .controller('PrimeController', function() {
+                this.number = null;
+            })
+            .filter('isPrime', function() {
+                return function(input) {
+                    if (input === null || input === undefined || input < 2) {
+                        return 'Please enter a number greater than 1';
+                    }
+                    for (let i = 2; i <= Math.sqrt(input); i++) {
+                        if (input % i === 0) {
+                            return input + ' is not a prime number';
+                        }
+                    }
+                    return input + ' is a prime number';
+                };
+            });
+    </script>
+</body>
+</html>

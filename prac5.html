@@ -1,0 +1,63 @@
+<!-- Write AngularJS service which makes the addition/subtraction of two numbers entered in textboxes when Add/Sub button is clicked. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+        }
+        p {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div ng-app="calculatorApp">
+        <div ng-controller="CalculatorController as calcCtrl">
+            <input type="number" ng-model="calcCtrl.num1" placeholder="Enter first number">
+            <input type="number" ng-model="calcCtrl.num2" placeholder="Enter second number">
+            <button ng-click="calcCtrl.add()">Add</button>
+            <button ng-click="calcCtrl.subtract()">Subtract</button>
+            <p>Result: {{ calcCtrl.result }}</p>
+        </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script>
+        angular.module('calculatorApp', [])
+            .service('CalculatorService', function() {
+                this.add = function(a, b) {
+                    return a + b;
+                };
+                this.subtract = function(a, b) {
+                    return a - b;
+                };
+            })
+            .controller('CalculatorController', ['CalculatorService', function(CalculatorService) {
+                this.num1 = null;
+                this.num2 = null;
+                this.result = null;
+                this.add = function() {
+                    this.result = CalculatorService.add(this.num1, this.num2);
+                };
+                this.subtract = function() {
+                    this.result = CalculatorService.subtract(this.num1, this.num2);
+                };
+            }]);
+    </script>
+</body>
+</html>

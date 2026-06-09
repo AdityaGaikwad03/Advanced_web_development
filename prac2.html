@@ -1,0 +1,153 @@
+<!-- Design Order Form with a total price updated in real time, which contains name of five products and their prices. Create a bill amount for all the products and calculate GST on the billing amount and display total amount. Use AngularJS.  -->
+
+<!doctype html>
+<html ng-app="orderApp">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AngularJS Order Form</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f6f7fb;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 820px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+      h1 {
+        margin-top: 0;
+      }
+      .products {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+      }
+      .products th,
+      .products td {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+      }
+      .products input[type="number"] {
+        width: 80px;
+        padding: 6px;
+      }
+      .summary {
+        max-width: 360px;
+      }
+      .summary .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+      }
+      .summary .total {
+        font-weight: 700;
+        border-top: 1px solid #ddd;
+        padding-top: 12px;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body ng-controller="OrderCtrl as vm">
+    <div class="container">
+      <h1>Order Form</h1>
+
+      <table class="products">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price (₹)</th>
+            <th>Quantity</th>
+            <th>Subtotal (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="p in products">
+            <td>{{p.name}}</td>
+            <td>{{p.price | number:2}}</td>
+            <td>
+              <input
+                type="number"
+                min="0"
+                ng-model="p.qty"
+                ng-model-options="{updateOn: 'default'}"
+              />
+            </td>
+            <td>{{subtotal(p) | number:2}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="summary">
+        <div class="row">
+          <span>Bill Amount:</span><span>₹ {{billAmount() | number:2}}</span>
+        </div>
+        <div class="row">
+          <span>GST (%):</span>
+          <span>
+            <input
+              type="number"
+              min="0"
+              ng-model="gstPercent"
+              style="width: 60px"
+            />
+          </span>
+        </div>
+        <div class="row">
+          <span>GST Amount:</span><span>₹ {{gstAmount() | number:2}}</span>
+        </div>
+        <div class="row total">
+          <span>Total Amount:</span><span>₹ {{totalAmount() | number:2}}</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      angular.module("orderApp", []).controller("OrderCtrl", [
+        "$scope",
+        function ($scope) {
+          $scope.products = [
+            { name: "Laptop Bag", price: 799.0, qty: 0 },
+            { name: "Wireless Mouse", price: 499.0, qty: 0 },
+            { name: "Bluetooth Headset", price: 1299.0, qty: 0 },
+            { name: "USB-C Cable", price: 199.0, qty: 0 },
+            { name: "Portable Charger", price: 1499.0, qty: 0 },
+          ];
+
+          $scope.gstPercent = 18; // default GST
+
+          $scope.subtotal = function (p) {
+            var q = parseFloat(p.qty) || 0;
+            return p.price * q;
+          };
+
+          $scope.billAmount = function () {
+            var sum = 0;
+            angular.forEach($scope.products, function (p) {
+              sum += $scope.subtotal(p);
+            });
+            return sum;
+          };
+
+          $scope.gstAmount = function () {
+            return (
+              $scope.billAmount() * ((parseFloat($scope.gstPercent) || 0) / 100)
+            );
+          };
+
+          $scope.totalAmount = function () {
+            return $scope.billAmount() + $scope.gstAmount();
+          };
+        },
+      ]);
+    </script>
+  </body>
+</html>
